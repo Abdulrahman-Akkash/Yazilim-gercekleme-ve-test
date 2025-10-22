@@ -1,0 +1,41 @@
+# Bu blok, "&default" çapasını tanımlar.
+# Tüm ayarların temelini oluşturur.
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  
+  # Bağlantı bilgilerinizi buraya, en üste yazıyoruz.
+  username: postgres
+  password: 123456  # <-- BURAYA POSTGRESQL ŞİFRENİZİ YAZIN
+  host: localhost
+
+# Development ortamı, yukarıdaki default ayarlarını kullanır (<<: *default)
+development:
+  <<: *default
+  database: odev_projesi_development
+
+# Test ortamı da yukarıdaki default ayarlarını kullanır
+test:
+  <<: *default
+  database: odev_projesi_test
+
+# Production (sunucu) ayarları
+production:
+  primary: &primary_production
+    <<: *default
+    database: odev_projesi_production
+    username: postgres
+    password: 123456 # <-- Buraya da şifrenizi yazın
+  cache:
+    <<: *primary_production
+    database: odev_projesi_production_cache
+    migrations_paths: db/cache_migrate
+  queue:
+    <<: *primary_production
+    database: odev_projesi_production_queue
+    migrations_paths: db/queue_migrate
+  cable:
+    <<: *primary_production
+    database: odev_projesi_production_cable
+    migrations_paths: db/cable_migrate
